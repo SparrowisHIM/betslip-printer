@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.npm-cache/
+
+*.tsbuildinfo
+*.log
+
+tools/ffmpeg/
+tools/*.zip
+
+.DS_Store
+Thumbs.db
