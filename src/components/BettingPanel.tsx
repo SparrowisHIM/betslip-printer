@@ -15,14 +15,14 @@ export default function BettingPanel({
 
   return (
     <motion.section
-      className="relative z-50 mx-auto w-full rounded-[8px] border border-white/8 bg-ink-900/62 p-2 shadow-panel backdrop-blur-xl"
-      initial={{ opacity: 0, y: 18 }}
+      className="relative z-50 mx-auto w-full rounded-[8px] border border-cyan-100/10 bg-[#071821]/72 p-1.5 shadow-[0_14px_34px_rgba(0,0,0,0.28)] backdrop-blur-xl"
+      initial={{ opacity: 0, y: 10 }}
       animate={{
-        opacity: locked ? 0.82 : 1,
+        opacity: locked ? 0.72 : 0.92,
         y: 0,
-        scale: locked ? 0.985 : 1,
+        scale: locked ? 0.98 : 1,
       }}
-      transition={{ delay: 0.12, duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+      transition={{ delay: 0.08, duration: 0.34, ease: [0.22, 1, 0.36, 1] }}
       aria-label="Bet placement controls"
     >
       <PlaceBetButton

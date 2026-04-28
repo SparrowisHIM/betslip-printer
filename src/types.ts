@@ -1,4 +1,9 @@
-export type BetStatus = "idle" | "processing" | "printing" | "accepted";
+export type BetStatus =
+  | "idle"
+  | "processing"
+  | "accepted"
+  | "printing"
+  | "complete";
 
 export type BetLeg = {
   id: string;

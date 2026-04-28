@@ -9,12 +9,17 @@ export default function App() {
 
   useEffect(() => {
     if (status === "processing") {
-      const timer = window.setTimeout(() => setStatus("printing"), 950);
+      const timer = window.setTimeout(() => setStatus("accepted"), 850);
+      return () => window.clearTimeout(timer);
+    }
+
+    if (status === "accepted") {
+      const timer = window.setTimeout(() => setStatus("printing"), 720);
       return () => window.clearTimeout(timer);
     }
 
     if (status === "printing") {
-      const timer = window.setTimeout(() => setStatus("accepted"), 4050);
+      const timer = window.setTimeout(() => setStatus("complete"), 4300);
       return () => window.clearTimeout(timer);
     }
   }, [status]);
@@ -22,11 +27,10 @@ export default function App() {
   const placeBet = () => {
     if (status === "idle") {
       setStatus("processing");
+      return;
     }
-  };
 
-  const resetBet = () => {
-    if (status === "accepted") {
+    if (status === "complete") {
       setStatus("idle");
     }
   };
@@ -57,7 +61,6 @@ export default function App() {
               status={status}
               bet={mockBet}
               onPlaceBet={placeBet}
-              onReset={resetBet}
             />
           </div>
         </motion.div>
