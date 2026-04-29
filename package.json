@@ -2,7 +2,13 @@
   "name": "stake-ticket-printer-prototype",
   "private": true,
   "version": "0.0.0",
+  "description": "A premium Stake-inspired betslip printer interaction prototype built with React, Tailwind CSS, and Framer Motion.",
   "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/SparrowisHIM/betslip-printer.git"
+  },
+  "license": "UNLICENSED",
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
