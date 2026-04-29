@@ -4,10 +4,10 @@ export const mockBet: BetSlip = {
   id: "SPORT:568996894",
   status: "open",
   placedAt: "Sun, Apr 26 8:02 AM",
-  totalOdds: 755.87,
-  stake: "NGN 21.99",
-  estimatedPayout: "NGN 16,621.56",
-  cashout: "NGN 18.96",
+  totalOdds: 4.148725,
+  stake: "NGN 1,000,000.00",
+  estimatedPayout: "NGN 4,148,725.00",
+  cashout: "NGN 1,000,000.00",
   legs: [
     {
       id: "leg-1",

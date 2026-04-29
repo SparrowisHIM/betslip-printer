@@ -4,22 +4,35 @@ import TicketPrinter from "./components/TicketPrinter";
 import { mockBet } from "./data/mockBet";
 import type { BetStatus } from "./types";
 
+const PROCESSING_DURATION_MS = 850;
+const ACCEPTED_DURATION_MS = 720;
+const PRINTING_DURATION_MS = 5020;
+
 export default function App() {
   const [status, setStatus] = useState<BetStatus>("idle");
 
   useEffect(() => {
     if (status === "processing") {
-      const timer = window.setTimeout(() => setStatus("accepted"), 850);
+      const timer = window.setTimeout(
+        () => setStatus("accepted"),
+        PROCESSING_DURATION_MS,
+      );
       return () => window.clearTimeout(timer);
     }
 
     if (status === "accepted") {
-      const timer = window.setTimeout(() => setStatus("printing"), 720);
+      const timer = window.setTimeout(
+        () => setStatus("printing"),
+        ACCEPTED_DURATION_MS,
+      );
       return () => window.clearTimeout(timer);
     }
 
     if (status === "printing") {
-      const timer = window.setTimeout(() => setStatus("complete"), 4300);
+      const timer = window.setTimeout(
+        () => setStatus("complete"),
+        PRINTING_DURATION_MS,
+      );
       return () => window.clearTimeout(timer);
     }
   }, [status]);

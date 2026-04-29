@@ -25,3 +25,31 @@ textarea,
 select {
   font: inherit;
 }
+
+.printed-ticket-edge {
+  --ticket-notch: radial-gradient(ellipse 3.45px 4.9px at 9.5px 100%, transparent 0 95%, #000 100%);
+  -webkit-mask-image:
+    linear-gradient(#000 0 0),
+    var(--ticket-notch);
+  -webkit-mask-size:
+    100% calc(100% - 8px),
+    19px 9.5px;
+  -webkit-mask-position:
+    top left,
+    bottom left;
+  -webkit-mask-repeat:
+    no-repeat,
+    repeat-x;
+  mask-image:
+    linear-gradient(#000 0 0),
+    var(--ticket-notch);
+  mask-size:
+    100% calc(100% - 8px),
+    19px 9.5px;
+  mask-position:
+    top left,
+    bottom left;
+  mask-repeat:
+    no-repeat,
+    repeat-x;
+}
