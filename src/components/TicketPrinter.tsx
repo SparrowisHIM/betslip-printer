@@ -261,34 +261,35 @@ export default function TicketPrinter({
                     }}
                   >
                     {ledLabel}
-                    {processing || idle ? (
-                      <motion.span
-                        aria-hidden="true"
-                        className={`pointer-events-none absolute inset-0 block bg-clip-text text-[13px] font-black uppercase leading-none tracking-[0.16em] text-transparent [font-family:'Courier_New',monospace] ${
-                          processing
-                            ? "bg-[linear-gradient(100deg,transparent_0%,transparent_28%,rgba(111,218,234,0.38)_39%,rgba(232,255,255,0.96)_50%,rgba(111,218,234,0.38)_61%,transparent_72%,transparent_100%)]"
-                            : "bg-[linear-gradient(100deg,transparent_0%,transparent_30%,rgba(105,214,238,0.32)_40%,rgba(223,252,255,0.82)_50%,rgba(105,214,238,0.32)_60%,transparent_70%,transparent_100%)]"
-                        }`}
-                        initial={{ backgroundPosition: "160% 0%" }}
-                        animate={{ backgroundPosition: ["160% 0%", "-60% 0%"] }}
-                        transition={{
-                          duration: idle ? 1.9 : 1.38,
-                          ease: [0.45, 0, 0.55, 1],
-                          repeat: Infinity,
-                          repeatDelay: idle ? 0.32 : 0.12,
-                        }}
-                        style={{
-                          backgroundSize: "255% 100%",
-                          filter: processing
-                            ? "drop-shadow(0 0 2px rgba(129, 230, 246, 0.2))"
-                            : "drop-shadow(0 0 2px rgba(129, 230, 246, 0.18))",
-                        }}
-                      >
-                        {ledLabel}
-                      </motion.span>
-                    ) : null}
                   </motion.span>
                 </AnimatePresence>
+                {processing || idle ? (
+                  <motion.span
+                    key={`${status}-shimmer`}
+                    aria-hidden="true"
+                    className={`pointer-events-none relative col-start-1 row-start-1 block justify-self-center bg-clip-text text-[13px] font-black uppercase leading-none tracking-[0.16em] text-transparent [font-family:'Courier_New',monospace] ${
+                      processing
+                        ? "bg-[linear-gradient(100deg,transparent_0%,transparent_28%,rgba(111,218,234,0.38)_39%,rgba(232,255,255,0.96)_50%,rgba(111,218,234,0.38)_61%,transparent_72%,transparent_100%)]"
+                        : "bg-[linear-gradient(100deg,transparent_0%,transparent_32%,rgba(105,214,238,0.22)_42%,rgba(213,248,255,0.58)_50%,rgba(105,214,238,0.22)_58%,transparent_68%,transparent_100%)]"
+                    }`}
+                    initial={{ backgroundPosition: "160% 0%" }}
+                    animate={{ backgroundPosition: ["160% 0%", "-60% 0%"] }}
+                    transition={{
+                      duration: idle ? 1.75 : 1.38,
+                      ease: [0.45, 0, 0.55, 1],
+                      repeat: Infinity,
+                      repeatDelay: idle ? 0.24 : 0.12,
+                    }}
+                    style={{
+                      backgroundSize: "255% 100%",
+                      filter: processing
+                        ? "drop-shadow(0 0 2px rgba(129, 230, 246, 0.2))"
+                        : "drop-shadow(0 0 2px rgba(129, 230, 246, 0.1))",
+                    }}
+                  >
+                    {ledLabel}
+                  </motion.span>
+                ) : null}
               </span>
             </motion.div>
             <motion.div
